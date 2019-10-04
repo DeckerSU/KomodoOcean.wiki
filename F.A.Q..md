@@ -18,4 +18,27 @@ make V=1
 ```
 After you will get success on link with boost_system and your `komodo-qt` binary will be placed in `src/qt/komodo-qt` folder. 
 
+**Q3.** After i start komodo-qt i receive the following error "Error: Cannot parse configuration file: Missing komodo.conf. Only use key=value syntax.", what should i do?
 
+**A.** You should create `komodo.conf` configuration file with following content:
+```
+txindex=1
+addnode=5.9.102.210
+addnode=78.47.196.146
+addnode=178.63.69.164
+addnode=88.198.65.74
+addnode=5.9.122.241
+addnode=144.76.94.38
+addnode=89.248.166.91
+onlynet=ipv4
+rpcuser=komodo
+rpcpassword=local321 # don't forget to change password
+rpcallowip=127.0.0.1
+rpcbind=127.0.0.1
+server=1
+```
+In one of the following locations (depends on your OS):
+
+- Linux - `~/.komodo/komodo.conf`
+- Windows - `%APPDATA%\Komodo\komodo.conf`
+- MacOS - `~/Library/Application Support/Komodo/komodo.conf`
