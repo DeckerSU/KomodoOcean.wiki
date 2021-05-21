@@ -42,3 +42,7 @@ In one of the following locations (depends on your OS):
 - Linux - `~/.komodo/komodo.conf`
 - Windows - `%APPDATA%\Komodo\komodo.conf`
 - MacOS - `~/Library/Application Support/Komodo/komodo.conf`
+
+**Q4.** I have some issues during downloading ZCashParams via `fetch-params` script. Seems it doesn't download `sprout-proving.key` and `sprout-verifying.key` files. Is any solution available?
+
+**A.** Try to change `https://z.cash/downloads` or `https://download.z.cash/downloads` URL in `fetch-params` script on `https://komodoplatform.com/downloads`. You should change all occurrences of mentioned pattern. After, restart script, download should be Ok.  If you are using Windows Komodo Installer, it probably will not obtain ZCashParams also. In that case you should extract `fetch-params` script from a [latest release](https://github.com/DeckerSU/KomodoOcean/releases/latest) archive for your OS, make the modification above and launch `fetch-params` script. 
