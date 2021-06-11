@@ -1,12 +1,12 @@
 # F.A.Q.
 
-**Q1.** Can't understand the structure of repo and it's branches. I tried to build from `master` branch, but seems it have old and only Windows version?
+#### Q. Can't understand the structure of repo and it's branches. I tried to build from `master` branch, but seems it have old and only Windows version?
 
 **A.** Yes, you are right. Earlier we have 3 separate branches one per OS, master -> Windows, Linux -> for Linux and MacOS -> MacOS. Since Komodo-Qt (KomodoOcean) have new build subsystem and ability to build static binaries for all 3 OS all of these branches are deprecated. You should use `static` branch to build latest Komodo-Qt. [Static](https://github.com/DeckerSU/KomodoOcean/tree/static) branch is **default** branch for now.
 
 Also repo have `static-experimental` and `static-dev` branches. Normally, path for new changes is following `static-experimental` (bleeding edge of changes) -> `static-dev` (changes that we are currently tested) -> `static` (stable branch), but we don't recommend you to build from experimental or dev branches.
 
-**Q2.** I have a modern Ubuntu 19.04 (Disco Dingo), and during build latest Komodo-Qt (KomodoOcean) i had errors like this:
+#### Q. I have a modern Ubuntu 19.04 (Disco Dingo), and during build latest Komodo-Qt (KomodoOcean) i had errors like this:
 ```
 /usr/bin/ld: cannot find -lboost_system
 collect2: error: ld returned 1 exit status
@@ -18,7 +18,7 @@ make V=1
 ```
 After you will get success on link with boost_system and your `komodo-qt` binary will be placed in `src/qt/komodo-qt` folder. 
 
-**Q3.** After i start komodo-qt i receive the following error "Error: Cannot parse configuration file: Missing komodo.conf. Only use key=value syntax.", what should i do?
+#### Q. After i start komodo-qt i receive the following error "Error: Cannot parse configuration file: Missing komodo.conf. Only use key=value syntax.", what should i do?
 
 **A.** You should create `komodo.conf` configuration file with following content:
 ```
@@ -43,6 +43,22 @@ In one of the following locations (depends on your OS):
 - Windows - `%APPDATA%\Komodo\komodo.conf`
 - MacOS - `~/Library/Application Support/Komodo/komodo.conf`
 
-**Q4.** I have some issues during downloading ZCashParams via `fetch-params` script. Seems it doesn't download `sprout-proving.key` and `sprout-verifying.key` files. Is any solution available?
+#### Q. I have some issues during downloading ZCashParams via `fetch-params` script. Seems it doesn't download `sprout-proving.key` and `sprout-verifying.key` files. Is any solution available?
 
-**A.** Try to change `https://z.cash/downloads` or `https://download.z.cash/downloads` URL in `fetch-params` script on `https://komodoplatform.com/downloads`. You should change all occurrences of mentioned pattern. After, restart script, download should be Ok.  If you are using Windows Komodo Installer, it probably will not obtain ZCashParams also. In that case you should extract `fetch-params` script from a [latest release](https://github.com/DeckerSU/KomodoOcean/releases/latest) archive for your OS, make the modification above and launch `fetch-params` script. 
+**A.** Try to change `https://z.cash/downloads` or `https://download.z.cash/downloads` URL in `fetch-params` script on `https://komodoplatform.com/downloads`. You should change all occurrences of mentioned pattern. After, restart script, download should be Ok.  If you are using Windows Komodo Installer, it probably will not obtain ZCashParams also. In that case you should extract `fetch-params` script from a [latest release](https://github.com/DeckerSU/KomodoOcean/releases/latest) archive for your OS, make the modification above and launch `fetch-params` script.
+
+#### Q. What's needed to build for ArchLinux?
+
+**A.** Here is the snippet:
+```
+sudo pacman -Syy
+sudo pacman -Sy wget curl git base-devel pkg-config m4 python
+cd KomodoOcean/
+make -C ${PWD}/depends v=1 NO_PROTON=1 NO_QT=1 HOST=$(depends/config.guess) -j$(nproc --all)
+./autogen.sh
+CXXFLAGS="-g0 -O2" \
+CONFIG_SITE="$PWD/depends/$(depends/config.guess)/share/config.site" ./configure --disable-tests --disable-bench --with-gui=no --without-miniupnpc
+cd src/cc && ./makecustom && cd ../..
+make V=1 -j$(nproc --all)
+```
+And if you want to build not only daemon, but Qt wallet also, remove `NO_QT=1` and change `--with-gui=no` on `--with-gui=qt5` at the snippet above.
