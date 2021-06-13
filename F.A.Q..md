@@ -71,4 +71,4 @@ cd KomodoOcean/
 git checkout static-mcl
 zcutil/build-win.sh -j$(nproc)
 ```
-Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download Win64 from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that download.kmd.sh owners explicitly states that them does NOT provide any warranties. Use at your own risk. 
+Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download `Win64` binaries from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that download.kmd.sh owners explicitly states that them does NOT provide any warranties. Use at your own risk. 
