@@ -11,12 +11,14 @@ Also repo have `static-experimental` and `static-dev` branches. Normally, path f
 /usr/bin/ld: cannot find -lboost_system
 collect2: error: ld returned 1 exit status
 ```
-**A.** After you get this error, inside KomodoOcean folder (repo folder) type following commands:
+**A1.** After you get this error, inside KomodoOcean folder (repo folder) type following commands:
 ```
 sed -i 's/-lboost_system /-lboost_system-mt /' src/Makefile
 make V=1
 ```
 After you will get success on link with boost_system and your `komodo-qt` binary will be placed in `src/qt/komodo-qt` folder. 
+
+**A2.** This error is already fixed in repo, just update the sources via `git pull` and rebuild.
 
 #### Q. After i start komodo-qt i receive the following error "Error: Cannot parse configuration file: Missing komodo.conf. Only use key=value syntax.", what should i do?
 
@@ -71,4 +73,4 @@ cd KomodoOcean/
 git checkout static-mcl
 zcutil/build-win.sh -j$(nproc)
 ```
-Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download `Win64` binaries from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that download.kmd.sh owners explicitly states that them does NOT provide any warranties. Use at your own risk. 
+Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download `Win64` binaries from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that _download.kmd.sh_ owners explicitly states that them _does NOT provide any warranties_. Use at your own risk. 
