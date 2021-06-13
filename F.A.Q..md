@@ -62,3 +62,13 @@ cd src/cc && ./makecustom && cd ../..
 make V=1 -j$(nproc --all)
 ```
 And if you want to build not only daemon, but Qt wallet also, remove `NO_QT=1` and change `--with-gui=no` on `--with-gui=qt5` at the snippet above.
+
+#### Q. I'm from Marmara (MCL) community. Where i can download latest Windows binaries for Marmara-Qt, or can i compile MCL wallet from sources?
+**A.** Yes, of course you can compile latest marmara-qt wallet from sources, just use `static-mcl` branch. For example, if you'll need `Win64` binaries, following snippet will help:
+```
+git clone https://github.com/DeckerSU/KomodoOcean/
+cd KomodoOcean/
+git checkout static-mcl
+zcutil/build-win.sh -j$(nproc)
+```
+Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download Win64 from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that download.kmd.sh owners explicitly states that them does NOT provide any warranties. Use at your own risk. 
