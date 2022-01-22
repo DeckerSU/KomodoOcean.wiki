@@ -73,4 +73,16 @@ cd KomodoOcean/
 git checkout static-mcl
 zcutil/build-win.sh -j$(nproc)
 ```
-Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download `Win64` binaries from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that _download.kmd.sh_ owners explicitly states that them _does NOT provide any warranties_. Use at your own risk. 
+Also, if you haven't any Linux / programming / cross-compile skills, or build process looks too hard for you, you can download `Win64` binaries from [https://download.kmd.sh/marmara/](https://download.kmd.sh/marmara/) . Note that _download.kmd.sh_ owners explicitly states that them _does NOT provide any warranties_. Use at your own risk.
+
+#### Q. I have two monitors configuration and Ubuntu 20.04.3 LTS. First display have 2560x1440 (16:9) resolution, and second - 1920x1080 (16:9), also i have "Fractional scaling" enabled and 125% scale for the 1st display set. When i launch Komodo-Qt it seems app window have wrong proportions. Can i solve this issue somehow?
+**A.** Try to launch Komodo-Qt as:
+```
+QT_DEVICE_PIXEL_RATIO=0 QT_AUTO_SCREEN_SCALE_FACTOR=1 QT_SCREEN_SCALE_FACTORS=1 QT_SCALE_FACTOR=1 ./komodo-qt &
+```
+or just the:
+```
+QT_AUTO_SCREEN_SCALE_FACTOR=1 ./komodo-qt
+```
+
+
