@@ -85,4 +85,13 @@ or just the:
 QT_AUTO_SCREEN_SCALE_FACTOR=1 ./komodo-qt
 ```
 
+#### Q. I have Ubuntu 24.04.1 (Noble Numbat). The build was successful, but when I try to launch the `komodo-qt` binary, I get the following error:
+```
+error while loading shared libraries: libxcb-xinerama.so.0: cannot open shared object file: No such file or directory
+```
+
+**A.** Run the following command to install the missing library:
+```bash
+sudo apt install libxcb-xinerama0
+```
 
