@@ -95,3 +95,49 @@ error while loading shared libraries: libxcb-xinerama.so.0: cannot open shared o
 sudo apt install libxcb-xinerama0
 ```
 
+#### Q. The `zsh: killed` message appears on macOS when running a `aarch64-apple-darwin` cross-compiled binary.
+**A.** Cross-compiled `arm64` Darwin (macOS) binaries do not include a digital signature by default. To use these binaries on macOS, they must be signed before execution.
+
+1. **Generate a Self-Signed Certificate**
+
+First, create a self-signed certificate that macOS will trust:
+
+1. Open **Keychain Access** (found in Applications > Utilities).
+2. From the **Keychain Access** menu, select **Certificate Assistant > Create a Certificate**.
+3. Enter a name for your certificate, like `My Local Code Signing Certificate`.
+4. Set **Identity Type** to **Self Signed Root** and **Certificate Type** to **Code Signing**.
+5. Click **Create** and then **Done**.
+
+This certificate will now appear in your keychain, and you can use it to sign your binaries.
+
+2. **Use `codesign` to Sign the Binary**
+
+Once your certificate is created, you can sign the binary in Terminal:
+
+```zsh
+codesign -s "My Local Code Signing Certificate" --deep --force ./your_binary_name
+```
+
+   - Replace `"My Local Code Signing Certificate"` with the name of the certificate you created.
+   - Use the `--deep` option if your binary has nested components or libraries that also need to be signed.
+   - The `--force` option overwrites any existing signature on the binary.
+
+3. **Verify the Signature**
+
+To make sure the binary is properly signed, run:
+
+```zsh
+codesign -dv --verbose=4 ./your_binary_name
+```
+
+   - This command displays detailed information about the signature and should confirm that it’s valid.
+
+4. **Remove Quarantine Attribute (If Necessary)**
+
+If macOS still restricts the binary, it might be due to the quarantine flag:
+
+```zsh
+xattr -d com.apple.quarantine ./your_binary_name
+```
+
+5. **Run the Binary**
